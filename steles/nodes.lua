@@ -73,6 +73,10 @@ for i, material in ipairs(steles.materials) do
 				},
 			},
 			on_place = function(itemstack, placer, pointed_thing)
+				if pointed_thing.type ~= "node" then
+					return nil
+				end
+
 				minetest.rotate_node(itemstack, placer, pointed_thing)
 				return display_api.on_place(itemstack, placer, pointed_thing)
 			end,

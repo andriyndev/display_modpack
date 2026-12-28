@@ -92,6 +92,10 @@ end
 -- On place callback for direction signs
 -- (chooses which sign according to look direction)
 function signs_api.on_place_direction(itemstack, placer, pointed_thing)
+	if pointed_thing.type ~= "node" then
+		return nil
+	end
+
 	local name = itemstack:get_name()
 	local ndef = minetest.registered_nodes[name]
 

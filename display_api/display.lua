@@ -215,6 +215,10 @@ end
 -- Does nothing more than preventing node from being placed on ceiling or ground
 -- TODO:When MT<5 is not in use anymore, simplify this
 function display_api.on_place(itemstack, placer, pointed_thing, override_param2)
+	if pointed_thing.type ~= "node" then
+		return nil
+	end
+
 	local ndef = itemstack:get_definition()
 	local dir = {
 		x = pointed_thing.under.x - pointed_thing.above.x,
